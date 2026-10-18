@@ -1,6 +1,6 @@
 #!/bin/sh
 
-VERSION="$(/usr/lib64/lean4/bin/lean --version | sed -e 's/Lean (version \(.*\), .*/\1/')"
+VERSION="$(/usr/lib64/lean4/bin/lean --short-version)"
 
 for i in $(find ~/.elan/toolchains/ -maxdepth 1 -type l ); do
     if [ "$(readlink $i)" = "/usr/lib64/lean4" ]; then
