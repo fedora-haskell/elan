@@ -2,7 +2,7 @@
 %define debug_package %{nil}
 
 Name:           elan
-Version:        4.1.2
+Version:        4.4.0
 Release:        1%{?dist}
 Summary:        Lean4 version manager
 
@@ -29,8 +29,7 @@ of the elan executable.
 
 %prep
 %autosetup
-# https://github.com/leanprover/elan/issues/168
-sed -i -e 's/zip = "2.5.0"/zip = "3.0.0"/' Cargo.toml src/elan-dist/Cargo.toml
+
 
 %build
 
@@ -56,6 +55,9 @@ install %{SOURCE1} %{buildroot}%{_bindir}/elan-symlink-system-lean
 
 
 %changelog
+* Thu Nov 26 2026 Jens Petersen <petersen@redhat.com> - 4.4.0-1
+- https://github.com/leanprover/elan/blob/v4.4.0/CHANGELOG.md
+
 * Thu May 29 2025 Jens Petersen <petersen@redhat.com> - 4.1.2-1
 - https://github.com/leanprover/elan/blob/v4.1.2/CHANGELOG.md
 
